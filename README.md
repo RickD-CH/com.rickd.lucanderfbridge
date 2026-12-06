@@ -10,6 +10,8 @@ Homey --Wi-Fi/HTTP--> ESP32 --UART--> Arduino Nano 33 BLE --2.4 GHz--> light
                                            ^---- reads the original remote
 ```
 
+Community topic: https://community.homey.app/t/app-pro-lucande-rf-bridge/163138
+
 ## Features
 - On/off, dimming and colour temperature (`light_temperature`) as one Homey light device
 - The light gives no feedback, so the app remembers the state. It follows the original remote
