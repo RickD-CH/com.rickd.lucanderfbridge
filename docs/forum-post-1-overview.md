@@ -1,6 +1,6 @@
-<!-- Draft, not yet published. After posting: add the topic id to app.json (homeyCommunityTopicId, support) and the links to README.txt / README.de.txt. -->
+<!-- Live text of the community thread https://community.homey.app/t/163138 (post 1), prepared 2026-12-06. Keep this file in sync with the forum: read the live post first, then edit. -->
 
-# Lucande RF Bridge – control a Lucande / LUQOM ceiling light (remote LC001-08) with a self-built bridge
+# [APP][Pro] Lucande RF Bridge – Lucande/LUQOM ceiling light (remote LC001-08) via self-built ESP32 bridge
 
 Controls a Lucande / LUQOM ceiling light that comes with the 2.4 GHz remote **LC001-08** from Homey Pro. This is a hobby project: it needs a **self-built bridge** (ESP32 for Wi-Fi plus an Arduino Nano 33 BLE for the radio). It only works with this one remote type and is **not** compatible with other lights. Without the bridge the app does nothing. Local only, no cloud, no account. Not affiliated with Lucande or LUQOM.
 
@@ -39,7 +39,9 @@ Homey --Wi-Fi/HTTP--> ESP32 --UART--> Arduino Nano 33 BLE --2.4 GHz--> light
 
 ## Setup
 
-1. Build and flash the bridge (`esp32/` and `nano/` folders, PlatformIO).
+Short version, the full guide with wiring and FAQ is in the next post.
+
+1. Build and flash the bridge (`firmware/esp32` and `firmware/nano` in the GitHub repo, PlatformIO).
 2. Install the app and add the device **«Lucande LC001-08»** (the bridge is discovered automatically; otherwise enter the IP).
 3. Optional: in the device settings adjust the packet counts for the full range per direction (defaults 20 / 13 / 19 / 18).
 
@@ -49,7 +51,7 @@ Developed and tested in my own home with one light and one remote. Free and open
 
 ## Problems
 
-Please describe what you did and what the light did, and add the status page of the bridge (`http://<ip>/`) if possible.
+Please describe what you did and what the light did, and add the status page of the bridge (`http://<ip>/status`) if possible.
 
 ## Support the development
 
