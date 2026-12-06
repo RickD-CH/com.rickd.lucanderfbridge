@@ -1,7 +1,7 @@
 {
   "name": "com.rickd.lucanderfbridge",
-  "version": "0.1.0",
-  "description": "Homey app for Lucande/LUQOM ceiling lights via the ESP32 + nRF52840 RF bridge.",
+  "version": "0.2.4",
+  "description": "Homey app for Lucande/LUQOM ceiling lights (remote LC001-08) via a self-built ESP32 + Arduino Nano 33 BLE bridge.",
   "main": "app.js",
   "license": "MIT",
   "private": true,

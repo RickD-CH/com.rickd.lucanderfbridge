@@ -4,3 +4,6 @@ test/
 *.md
 LICENSE
 assets/lamp-source.jpg
+firmware/
+docs/
+TODO.md

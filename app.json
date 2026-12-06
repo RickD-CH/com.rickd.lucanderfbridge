@@ -1,5 +1,4 @@
 {
-  "_comment": "Hand-written SDK3 app.json (same style as com.rickd.huum). Edit this file.",
   "id": "com.rickd.lucanderfbridge",
   "version": "0.2.4",
   "compatibility": ">=12.2.0",
