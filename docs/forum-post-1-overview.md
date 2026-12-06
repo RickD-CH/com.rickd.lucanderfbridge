@@ -11,6 +11,8 @@ Homey --Wi-Fi/HTTP--> ESP32 --UART--> Arduino Nano 33 BLE --2.4 GHz--> light
                                            ^---- reads the original remote
 ```
 
+**Test version (1.0.0):** [install the test version](https://homey.app/a/com.rickd.lucanderfbridge/test/)
+
 ## What can it do?
 
 **Device (one Homey light)**
