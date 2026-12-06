@@ -45,7 +45,7 @@ Homey --Wi-Fi/HTTP--> ESP32 --UART--> Arduino Nano 33 BLE --2.4 GHz--> light
 
 ## About this app
 
-Developed and tested in my own home with one light and one remote. Free and open source: [GitHub](https://github.com/RickD-CH/com.rickd.lucanderfbridge) (link not live yet).
+Developed and tested in my own home with one light and one remote. Free and open source: [GitHub](https://github.com/RickD-CH/com.rickd.lucanderfbridge).
 
 ## Problems
 
