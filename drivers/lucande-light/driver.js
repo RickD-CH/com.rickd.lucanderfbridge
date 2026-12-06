@@ -3,7 +3,7 @@
 const Homey = require('homey');
 const LucandeApi = require('../../lib/LucandeApi');
 
-const DEFAULT_HOST = '192.168.0.120';
+const DEFAULT_HOST = '';
 
 class LucandeDriver extends Homey.Driver {
 

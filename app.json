@@ -700,7 +700,7 @@
             {
               "id": "host",
               "type": "text",
-              "value": "192.168.0.120",
+              "value": "",
               "label": {
                 "en": "IP address of the ESP32 bridge",
                 "de": "IP-Adresse der ESP32-Brücke"

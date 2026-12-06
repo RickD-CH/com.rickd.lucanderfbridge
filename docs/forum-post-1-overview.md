@@ -53,4 +53,4 @@ Please describe what you did and what the light did, and add the status page of 
 
 ## Support the development
 
-If you like the project: [PayPal](https://paypal.me/RickDch)
+If you like the project: [PayPal](https://paypal.me/RickDch) · [Buy me a coffee](https://buymeacoffee.com/4PbyFwTpqD)
