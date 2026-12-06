@@ -1,0 +1,13 @@
+{
+  "pair": {
+    "no_host": "Bitte eine IP-Adresse eingeben.",
+    "unreachable": "Die Brücke unter __host__ antwortet nicht.",
+    "host_title": "ESP32-Brücke",
+    "host_intro": "Gib die IP-Adresse der Lucande-ESP32-Brücke ein.",
+    "host_label": "IP-Adresse",
+    "host_next": "Prüfen und weiter"
+  },
+  "errors": {
+    "bridge_unreachable": "Die Funkbrücke ist nicht erreichbar."
+  }
+}

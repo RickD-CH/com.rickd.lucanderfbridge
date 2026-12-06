@@ -1,0 +1,6 @@
+{
+  "0.2.4": {
+    "en": "First release: control the Lucande LC001-08 ceiling light through a self-built RF bridge. On/off, dimming, colour temperature, scenes, fade and sleep timer, trigger for the original remote, automatic discovery, and flow actions for wall buttons.",
+    "de": "Erste Version: Steuerung der Lucande LC001-08 Deckenleuchte über eine selbstgebaute Funk-Bridge. Ein/Aus, Dimmen, Farbtemperatur, Szenen, Überblenden und Einschlaf-Timer, Trigger für die Original-Fernbedienung, automatische Erkennung und Flow-Aktionen für Wandtaster."
+  }
+}

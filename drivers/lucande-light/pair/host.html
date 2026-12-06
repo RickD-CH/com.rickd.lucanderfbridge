@@ -1,0 +1,34 @@
+<style>
+  .lucande-field { margin: 16px 0; }
+  .lucande-field label { display: block; margin-bottom: 6px; }
+  .lucande-field input { width: 100%; box-sizing: border-box; padding: 8px; font-size: 16px; }
+  #lucande-error { color: #d33; margin-top: 8px; min-height: 1.2em; }
+</style>
+
+<p data-i18n="pair.host_intro"></p>
+<div class="lucande-field">
+  <label for="lucande-host" data-i18n="pair.host_label"></label>
+  <input id="lucande-host" type="text" autocomplete="off" inputmode="decimal" />
+  <div id="lucande-error"></div>
+</div>
+<button id="lucande-next" class="hy-button-primary" data-i18n="pair.host_next"></button>
+
+<script type="text/javascript">
+  Homey.setTitle(Homey.__('pair.host_title'));
+  var input = document.getElementById('lucande-host');
+  var errorEl = document.getElementById('lucande-error');
+  var button = document.getElementById('lucande-next');
+
+  Homey.emit('get_default_host').then(function (host) { input.value = host; });
+
+  button.addEventListener('click', function () {
+    errorEl.textContent = '';
+    button.disabled = true;
+    Homey.emit('check_host', input.value).then(function () {
+      Homey.nextView();
+    }).catch(function (err) {
+      errorEl.textContent = err.message || String(err);
+      button.disabled = false;
+    });
+  });
+</script>

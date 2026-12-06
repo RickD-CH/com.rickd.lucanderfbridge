@@ -1,0 +1,13 @@
+{
+  "pair": {
+    "no_host": "Please enter an IP address.",
+    "unreachable": "The bridge at __host__ does not answer.",
+    "host_title": "ESP32 bridge",
+    "host_intro": "Enter the IP address of the Lucande ESP32 bridge.",
+    "host_label": "IP address",
+    "host_next": "Check and continue"
+  },
+  "errors": {
+    "bridge_unreachable": "The RF bridge is not reachable."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "com.rickd.lucanderfbridge",
+  "version": "0.1.0",
+  "description": "Homey app for Lucande/LUQOM ceiling lights via the ESP32 + nRF52840 RF bridge.",
+  "main": "app.js",
+  "license": "MIT",
+  "private": true,
+  "author": "Richard Dubs",
+  "scripts": {
+    "test": "node test/state.test.js && node test/remote.test.js"
+  }
+}

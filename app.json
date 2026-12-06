@@ -1,0 +1,863 @@
+{
+  "_comment": "Hand-written SDK3 app.json (same style as com.rickd.huum). Edit this file.",
+  "id": "com.rickd.lucanderfbridge",
+  "version": "0.2.4",
+  "compatibility": ">=12.2.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "Lucande RF Bridge",
+    "de": "Lucande RF Bridge"
+  },
+  "description": {
+    "en": "Control Lucande/LUQOM ceiling lights with the LC001-08 2.4 GHz remote through a self-built ESP32 RF bridge. Not compatible with other lights or remotes.",
+    "de": "Steuert Lucande/LUQOM-Deckenleuchten mit der 2,4-GHz-Fernbedienung LC001-08 über eine selbstgebaute ESP32-Funkbrücke. Nicht kompatibel mit anderen Leuchten oder Fernbedienungen."
+  },
+  "category": [
+    "lights"
+  ],
+  "permissions": [],
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Richard Dubs"
+  },
+  "brandColor": "#C8A24A",
+  "flow": {
+    "actions": [
+      {
+        "id": "night_light",
+        "title": {
+          "en": "Night light",
+          "de": "Nachtlicht"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=lucande-light"
+          }
+        ]
+      },
+      {
+        "id": "cycle_temperature",
+        "title": {
+          "en": "Cycle colour temperature preset",
+          "de": "Weisston-Voreinstellung wechseln"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=lucande-light"
+          }
+        ]
+      },
+      {
+        "id": "switch_off_in_60",
+        "title": {
+          "en": "Switch off in 60 seconds",
+          "de": "In 60 Sekunden ausschalten"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=lucande-light"
+          }
+        ]
+      },
+      {
+        "id": "press_power",
+        "title": {
+          "en": "Press the power key (toggle)",
+          "de": "Ein/Aus-Taste drücken (umschalten)"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=lucande-light"
+          }
+        ]
+      },
+      {
+        "id": "dim_step_up",
+        "title": {
+          "en": "Brighter by a percentage",
+          "de": "Heller um Prozent"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=lucande-light"
+          },
+          {
+            "type": "number",
+            "name": "percent",
+            "title": {
+              "en": "Percent of range",
+              "de": "Prozent des Bereichs"
+            },
+            "min": 1,
+            "max": 100,
+            "step": 1,
+            "value": 10,
+            "placeholder": {
+              "en": "10",
+              "de": "10"
+            }
+          }
+        ],
+        "titleFormatted": {
+          "en": "Brighter by [[percent]] %",
+          "de": "Heller um [[percent]] %"
+        }
+      },
+      {
+        "id": "dim_step_down",
+        "title": {
+          "en": "Darker by a percentage",
+          "de": "Dunkler um Prozent"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=lucande-light"
+          },
+          {
+            "type": "number",
+            "name": "percent",
+            "title": {
+              "en": "Percent of range",
+              "de": "Prozent des Bereichs"
+            },
+            "min": 1,
+            "max": 100,
+            "step": 1,
+            "value": 10,
+            "placeholder": {
+              "en": "10",
+              "de": "10"
+            }
+          }
+        ],
+        "titleFormatted": {
+          "en": "Darker by [[percent]] %",
+          "de": "Dunkler um [[percent]] %"
+        }
+      },
+      {
+        "id": "temperature_step_warmer",
+        "title": {
+          "en": "Warmer by a percentage",
+          "de": "Wärmer um Prozent"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=lucande-light"
+          },
+          {
+            "type": "number",
+            "name": "percent",
+            "title": {
+              "en": "Percent of range",
+              "de": "Prozent des Bereichs"
+            },
+            "min": 1,
+            "max": 100,
+            "step": 1,
+            "value": 10,
+            "placeholder": {
+              "en": "10",
+              "de": "10"
+            }
+          }
+        ],
+        "titleFormatted": {
+          "en": "Warmer by [[percent]] %",
+          "de": "Wärmer um [[percent]] %"
+        }
+      },
+      {
+        "id": "temperature_step_cooler",
+        "title": {
+          "en": "Cooler by a percentage",
+          "de": "Kälter um Prozent"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=lucande-light"
+          },
+          {
+            "type": "number",
+            "name": "percent",
+            "title": {
+              "en": "Percent of range",
+              "de": "Prozent des Bereichs"
+            },
+            "min": 1,
+            "max": 100,
+            "step": 1,
+            "value": 10,
+            "placeholder": {
+              "en": "10",
+              "de": "10"
+            }
+          }
+        ],
+        "titleFormatted": {
+          "en": "Cooler by [[percent]] %",
+          "de": "Kälter um [[percent]] %"
+        }
+      },
+      {
+        "id": "correct_state",
+        "title": {
+          "en": "Correct remembered state (nothing is sent)",
+          "de": "Gemerkten Zustand korrigieren (es wird nichts gesendet)"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=lucande-light"
+          },
+          {
+            "type": "dropdown",
+            "name": "state",
+            "title": {
+              "en": "State",
+              "de": "Zustand"
+            },
+            "values": [
+              {
+                "id": "on",
+                "title": {
+                  "en": "on",
+                  "de": "an"
+                }
+              },
+              {
+                "id": "off",
+                "title": {
+                  "en": "off",
+                  "de": "aus"
+                }
+              }
+            ]
+          }
+        ],
+        "titleFormatted": {
+          "en": "Light is [[state]] (nothing is sent)",
+          "de": "Leuchte ist [[state]] (es wird nichts gesendet)"
+        }
+      },
+      {
+        "id": "set_scene",
+        "title": {
+          "en": "Set brightness and colour temperature",
+          "de": "Helligkeit und Weisston setzen"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=lucande-light"
+          },
+          {
+            "type": "number",
+            "name": "dim",
+            "title": {
+              "en": "Brightness %",
+              "de": "Helligkeit %"
+            },
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "value": 50
+          },
+          {
+            "type": "number",
+            "name": "temperature",
+            "title": {
+              "en": "Temperature %",
+              "de": "Weisston %"
+            },
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "value": 100
+          }
+        ],
+        "titleFormatted": {
+          "en": "Set brightness [[dim]] % and colour temperature [[temperature]] % (0 = cold, 100 = warm)",
+          "de": "Helligkeit [[dim]] % und Weisston [[temperature]] % setzen (0 = kalt, 100 = warm)"
+        }
+      },
+      {
+        "id": "fade_to",
+        "title": {
+          "en": "Fade brightness over time",
+          "de": "Helligkeit langsam ändern"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=lucande-light"
+          },
+          {
+            "type": "number",
+            "name": "target",
+            "title": {
+              "en": "Target %",
+              "de": "Ziel %"
+            },
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "value": 100
+          },
+          {
+            "type": "number",
+            "name": "minutes",
+            "title": {
+              "en": "Minutes",
+              "de": "Minuten"
+            },
+            "min": 1,
+            "max": 120,
+            "step": 1,
+            "value": 10
+          }
+        ],
+        "titleFormatted": {
+          "en": "Fade brightness to [[target]] % over [[minutes]] minutes",
+          "de": "Helligkeit in [[minutes]] Minuten auf [[target]] % ändern"
+        }
+      },
+      {
+        "id": "switch_off_after",
+        "title": {
+          "en": "Sleep timer: keep brightness, switch off after minutes",
+          "de": "Einschlaf-Timer: Helligkeit beibehalten, nach Minuten ausschalten"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=lucande-light"
+          },
+          {
+            "type": "number",
+            "name": "minutes",
+            "title": {
+              "en": "Minutes",
+              "de": "Minuten"
+            },
+            "min": 1,
+            "max": 480,
+            "step": 1,
+            "value": 30
+          }
+        ],
+        "titleFormatted": {
+          "en": "Keep brightness, switch off after [[minutes]] minutes",
+          "de": "Helligkeit beibehalten, nach [[minutes]] Minuten ausschalten"
+        }
+      },
+      {
+        "id": "sleep_timer",
+        "title": {
+          "en": "Sleep timer: dim down slowly, then switch off",
+          "de": "Einschlaf-Timer: langsam dunkler, dann aus"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=lucande-light"
+          },
+          {
+            "type": "number",
+            "name": "minutes",
+            "title": {
+              "en": "Minutes",
+              "de": "Minuten"
+            },
+            "min": 1,
+            "max": 120,
+            "step": 1,
+            "value": 15
+          }
+        ],
+        "titleFormatted": {
+          "en": "Dim down over [[minutes]] minutes, then switch off",
+          "de": "In [[minutes]] Minuten ganz dunkel, dann ausschalten"
+        }
+      },
+      {
+        "id": "resync",
+        "title": {
+          "en": "Re-sync (full bright, warm white WW)",
+          "de": "Neu synchronisieren (hell, wärmstes Weiss)"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=lucande-light"
+          }
+        ]
+      },
+      {
+        "id": "set_remembered_state",
+        "title": {
+          "en": "Set remembered state (nothing is sent)",
+          "de": "Gemerkten Zustand setzen (es wird nichts gesendet)"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=lucande-light"
+          },
+          {
+            "type": "dropdown",
+            "name": "state",
+            "title": {
+              "en": "State",
+              "de": "Zustand"
+            },
+            "values": [
+              {
+                "id": "on",
+                "title": {
+                  "en": "on",
+                  "de": "an"
+                }
+              },
+              {
+                "id": "off",
+                "title": {
+                  "en": "off",
+                  "de": "aus"
+                }
+              },
+              {
+                "id": "keep",
+                "title": {
+                  "en": "unchanged",
+                  "de": "unverändert"
+                }
+              }
+            ]
+          },
+          {
+            "type": "number",
+            "name": "dim",
+            "title": {
+              "en": "Brightness %",
+              "de": "Helligkeit %"
+            },
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "value": 100
+          },
+          {
+            "type": "number",
+            "name": "temperature",
+            "title": {
+              "en": "Temperature %",
+              "de": "Weisston %"
+            },
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "value": 100
+          }
+        ],
+        "titleFormatted": {
+          "en": "Light is [[state]], brightness [[dim]] %, temperature [[temperature]] % (nothing is sent)",
+          "de": "Leuchte ist [[state]], Helligkeit [[dim]] %, Weisston [[temperature]] % (es wird nichts gesendet)"
+        }
+      },
+      {
+        "id": "dim_toggle_extremes",
+        "title": {
+          "en": "Toggle brightness: lowest / highest",
+          "de": "Helligkeit umschalten: ganz runter / ganz hoch"
+        },
+        "hint": {
+          "en": "Dims to the lowest level. If already at the lowest level, goes to full brightness. Always sends the full sequence, so the remembered state is correct afterwards.",
+          "de": "Dimmt ganz runter. Ist die Leuchte schon ganz unten, geht sie auf volle Helligkeit. Sendet immer die volle Folge, danach stimmt der gemerkte Zustand."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=lucande-light"
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "is_on",
+        "title": {
+          "en": "Light !{{is|is not}} on",
+          "de": "Leuchte ist !{{an|nicht an}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=lucande-light"
+          }
+        ]
+      }
+    ],
+    "triggers": [
+      {
+        "id": "remote_key",
+        "title": {
+          "en": "A key on the original remote was pressed",
+          "de": "Eine Taste der Original-Fernbedienung wurde gedrückt"
+        },
+        "titleFormatted": {
+          "en": "[[key]] was pressed on the remote",
+          "de": "[[key]] wurde auf der Fernbedienung gedrückt"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=lucande-light"
+          },
+          {
+            "type": "dropdown",
+            "name": "key",
+            "title": {
+              "en": "Key",
+              "de": "Taste"
+            },
+            "values": [
+              {
+                "id": "any",
+                "title": {
+                  "en": "Any key",
+                  "de": "Beliebige Taste"
+                }
+              },
+              {
+                "id": "power",
+                "title": {
+                  "en": "On/Off",
+                  "de": "Ein/Aus"
+                }
+              },
+              {
+                "id": "up",
+                "title": {
+                  "en": "Brighter",
+                  "de": "Heller"
+                }
+              },
+              {
+                "id": "down",
+                "title": {
+                  "en": "Darker",
+                  "de": "Dunkler"
+                }
+              },
+              {
+                "id": "warmer",
+                "title": {
+                  "en": "Warmer",
+                  "de": "Wärmer"
+                }
+              },
+              {
+                "id": "cooler",
+                "title": {
+                  "en": "Cooler",
+                  "de": "Kälter"
+                }
+              },
+              {
+                "id": "night",
+                "title": {
+                  "en": "Night light",
+                  "de": "Nachtlicht"
+                }
+              },
+              {
+                "id": "cct",
+                "title": {
+                  "en": "Colour temperature preset",
+                  "de": "Weisston-Voreinstellung"
+                }
+              },
+              {
+                "id": "off60",
+                "title": {
+                  "en": "Off in 60 s",
+                  "de": "Aus in 60 s"
+                }
+              }
+            ]
+          }
+        ],
+        "tokens": [
+          {
+            "name": "key",
+            "type": "string",
+            "title": {
+              "en": "Key",
+              "de": "Taste"
+            },
+            "example": "up"
+          },
+          {
+            "name": "packets",
+            "type": "number",
+            "title": {
+              "en": "Packets (hold time)",
+              "de": "Pakete (Haltedauer)"
+            },
+            "example": 3
+          }
+        ]
+      }
+    ]
+  },
+  "drivers": [
+    {
+      "id": "lucande-light",
+      "name": {
+        "en": "Lucande LC001-08",
+        "de": "Lucande LC001-08"
+      },
+      "class": "light",
+      "capabilities": [
+        "onoff",
+        "dim",
+        "light_temperature",
+        "flip_state",
+        "resync"
+      ],
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/lucande-light/assets/images/small.png",
+        "large": "/drivers/lucande-light/assets/images/large.png",
+        "xlarge": "/drivers/lucande-light/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "host",
+          "navigation": {
+            "next": "list_devices"
+          }
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "Bridge",
+            "de": "Brücke"
+          },
+          "children": [
+            {
+              "id": "host",
+              "type": "text",
+              "value": "192.168.0.120",
+              "label": {
+                "en": "IP address of the ESP32 bridge",
+                "de": "IP-Adresse der ESP32-Brücke"
+              },
+              "hint": {
+                "en": "Use a fixed IP (DHCP reservation in the router).",
+                "de": "Feste IP verwenden (DHCP-Reservierung im Router)."
+              }
+            },
+            {
+              "id": "follow_remote",
+              "type": "checkbox",
+              "value": true,
+              "label": {
+                "en": "Follow the original remote",
+                "de": "Original-Fernbedienung mitlesen"
+              },
+              "hint": {
+                "en": "Keeps on/off, brightness and colour temperature in sync when the remote is used (needs the Nano firmware 2.0).",
+                "de": "Hält Ein/Aus, Helligkeit und Weisston synchron, wenn die Fernbedienung benutzt wird (braucht die Nano-Firmware 2.0)."
+              }
+            },
+            {
+              "id": "bridge_id",
+              "type": "label",
+              "value": "",
+              "label": {
+                "en": "Bridge ID (discovery)",
+                "de": "Brücken-ID (Erkennung)"
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Calibration (packets for the full range)",
+            "de": "Kalibrierung (Pakete für den ganzen Bereich)"
+          },
+          "children": [
+            {
+              "id": "dim_packets_up",
+              "type": "number",
+              "value": 20,
+              "min": 1,
+              "max": 20,
+              "label": {
+                "en": "Brighter: dark to bright",
+                "de": "Heller: dunkel bis hell"
+              }
+            },
+            {
+              "id": "dim_packets_down",
+              "type": "number",
+              "value": 13,
+              "min": 1,
+              "max": 13,
+              "label": {
+                "en": "Darker: bright to dark",
+                "de": "Dunkler: hell bis dunkel"
+              }
+            },
+            {
+              "id": "cct_packets_warmer",
+              "type": "number",
+              "value": 19,
+              "min": 1,
+              "max": 19,
+              "label": {
+                "en": "Warmer: cold to warm",
+                "de": "Wärmer: kalt bis warm"
+              }
+            },
+            {
+              "id": "cct_packets_cooler",
+              "type": "number",
+              "value": 18,
+              "min": 1,
+              "max": 18,
+              "label": {
+                "en": "Cooler: warm to cold",
+                "de": "Kälter: warm bis kalt"
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Energy",
+            "de": "Energie"
+          },
+          "children": [
+            {
+              "id": "power_watts",
+              "type": "number",
+              "value": 40,
+              "min": 1,
+              "max": 500,
+              "label": {
+                "en": "Power when on (W, approximation)",
+                "de": "Leistung im Betrieb (W, Näherung)"
+              }
+            }
+          ]
+        }
+      ],
+      "discovery": "lucande"
+    }
+  ],
+  "capabilities": {
+    "flip_state": {
+      "type": "boolean",
+      "title": {
+        "en": "Flip remembered state",
+        "de": "Zustand umdrehen"
+      },
+      "desc": {
+        "en": "Use when the remote changed the light: flips the remembered on/off state without sending anything.",
+        "de": "Nutzen, wenn die Fernbedienung die Leuchte geschaltet hat: dreht den gemerkten Ein/Aus-Zustand um, ohne etwas zu senden."
+      },
+      "getable": false,
+      "setable": true,
+      "uiComponent": "button",
+      "icon": "/assets/flip.svg"
+    },
+    "resync": {
+      "type": "boolean",
+      "title": {
+        "en": "Re-sync (full bright, warmest)",
+        "de": "Neu synchronisieren (hell, warm)"
+      },
+      "desc": {
+        "en": "Light must be on. Drives to full brightness and warmest white so the remembered values are correct again.",
+        "de": "Leuchte muss an sein. Fährt auf volle Helligkeit und wärmstes Weiss, damit die gemerkten Werte wieder stimmen."
+      },
+      "getable": false,
+      "setable": true,
+      "uiComponent": "button",
+      "icon": "/assets/resync.svg"
+    }
+  },
+  "discovery": {
+    "lucande": {
+      "type": "mdns-sd",
+      "mdns-sd": {
+        "name": "lucande",
+        "protocol": "tcp"
+      },
+      "id": "{{txt.id}}"
+    }
+  },
+  "contributing": {
+    "donate": {
+      "paypal": {
+        "username": "RickDch"
+      }
+    }
+  }
+}
