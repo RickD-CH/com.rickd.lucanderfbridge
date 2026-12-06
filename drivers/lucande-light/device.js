@@ -12,6 +12,7 @@ const EVENT_POLL_MS = 2000;
 const OFF60_MS = 60 * 1000;
 const MIN_FADE_STEP_MS = 1500;
 const CCT_GAP_MS = 600;
+const SETTLE_MS = 600;
 // The "white tone" key cycles WW -> NW -> CW -> WW. Homey light_temperature: 1 = warm, 0 = cool.
 const PRESET_VALUE = [1, 0.5, 0];
 
@@ -339,6 +340,7 @@ class LucandeDevice extends Homey.Device {
         let cur = this._preset();
         if (cur === null) {
           await this._send('cooler', 0);
+          await this._sleep(SETTLE_MS);
           cur = 2;
         }
         for (let i = (target - cur + 3) % 3; i > 0; i--) {
@@ -486,8 +488,7 @@ class LucandeDevice extends Homey.Device {
     return this._enqueue(async () => {
       await this._send('up');
       await this.setCapabilityValue('dim', 1);
-      await this._send('cooler', 0);   // end stop = cool white (CW)
-      await this._send('cct');         // next preset = warm white (WW)
+      await this._send('warmer', 0);   // end stop = warm white (WW)
       await this._setPreset(0);
     });
   }
