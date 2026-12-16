@@ -1,6 +1,6 @@
 {
   "id": "com.rickd.lucanderfbridge",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "compatibility": ">=12.2.0",
   "sdk": 3,
   "platforms": [
@@ -11,8 +11,8 @@
     "de": "Lucande RF Bridge"
   },
   "description": {
-    "en": "Control Lucande/LUQOM ceiling lights with the LC001-08 2.4 GHz remote through a self-built ESP32 RF bridge. Not compatible with other lights or remotes.",
-    "de": "Steuert Lucande/LUQOM-Deckenleuchten mit der 2,4-GHz-Fernbedienung LC001-08 über eine selbstgebaute ESP32-Funkbrücke. Nicht kompatibel mit anderen Leuchten oder Fernbedienungen."
+    "en": "Your ceiling light, now part of the rest of your home.",
+    "de": "Deine Deckenleuchte wird Teil deines Zuhauses."
   },
   "category": [
     "lights"
@@ -74,8 +74,8 @@
       {
         "id": "press_power",
         "title": {
-          "en": "Press the power key (toggle)",
-          "de": "Ein/Aus-Taste drücken (umschalten)"
+          "en": "Press the power key",
+          "de": "Ein/Aus-Taste drücken"
         },
         "args": [
           {
@@ -83,7 +83,11 @@
             "name": "device",
             "filter": "driver_id=lucande-light"
           }
-        ]
+        ],
+        "hint": {
+          "en": "Toggles the light, like the power key on the remote.",
+          "de": "Schaltet die Leuchte um, wie die Ein/Aus-Taste der Fernbedienung."
+        }
       },
       {
         "id": "dim_step_up",
@@ -224,8 +228,8 @@
       {
         "id": "correct_state",
         "title": {
-          "en": "Correct remembered state (nothing is sent)",
-          "de": "Gemerkten Zustand korrigieren (es wird nichts gesendet)"
+          "en": "Correct the remembered state",
+          "de": "Gemerkten Zustand korrigieren"
         },
         "args": [
           {
@@ -259,8 +263,12 @@
           }
         ],
         "titleFormatted": {
-          "en": "Light is [[state]] (nothing is sent)",
-          "de": "Leuchte ist [[state]] (es wird nichts gesendet)"
+          "en": "Remember that the light is [[state]]",
+          "de": "Merken, dass die Leuchte [[state]] ist"
+        },
+        "hint": {
+          "en": "Only updates what the app remembers. Nothing is sent to the light.",
+          "de": "Ändert nur, was sich die App merkt. Es wird nichts an die Leuchte gesendet."
         }
       },
       {
@@ -301,8 +309,12 @@
           }
         ],
         "titleFormatted": {
-          "en": "Set brightness [[dim]] % and colour temperature [[temperature]] % (0 = cold, 100 = warm)",
-          "de": "Helligkeit [[dim]] % und Weisston [[temperature]] % setzen (0 = kalt, 100 = warm)"
+          "en": "Set brightness [[dim]] % and colour temperature [[temperature]] %",
+          "de": "Helligkeit [[dim]] % und Weisston [[temperature]] % setzen"
+        },
+        "hint": {
+          "en": "Colour temperature: 0 % is cool white, 100 % is warm white.",
+          "de": "Weisston: 0 % ist Kaltweiss, 100 % ist Warmweiss."
         }
       },
       {
@@ -410,8 +422,8 @@
       {
         "id": "resync",
         "title": {
-          "en": "Re-sync (full bright, warm white WW)",
-          "de": "Neu synchronisieren (hell, wärmstes Weiss)"
+          "en": "Re-sync the light",
+          "de": "Leuchte neu synchronisieren"
         },
         "args": [
           {
@@ -419,13 +431,17 @@
             "name": "device",
             "filter": "driver_id=lucande-light"
           }
-        ]
+        ],
+        "hint": {
+          "en": "Drives the light to full brightness and warm white, so the remembered state is correct again.",
+          "de": "Fährt die Leuchte auf volle Helligkeit und Warmweiss, danach stimmt der gemerkte Zustand wieder."
+        }
       },
       {
         "id": "set_remembered_state",
         "title": {
-          "en": "Set remembered state (nothing is sent)",
-          "de": "Gemerkten Zustand setzen (es wird nichts gesendet)"
+          "en": "Set the remembered state",
+          "de": "Gemerkten Zustand setzen"
         },
         "args": [
           {
@@ -490,8 +506,12 @@
           }
         ],
         "titleFormatted": {
-          "en": "Light is [[state]], brightness [[dim]] %, temperature [[temperature]] % (nothing is sent)",
-          "de": "Leuchte ist [[state]], Helligkeit [[dim]] %, Weisston [[temperature]] % (es wird nichts gesendet)"
+          "en": "Remember light [[state]], brightness [[dim]] %, temperature [[temperature]] %",
+          "de": "Merken: Leuchte [[state]], Helligkeit [[dim]] %, Weisston [[temperature]] %"
+        },
+        "hint": {
+          "en": "Only updates what the app remembers. Nothing is sent to the light.",
+          "de": "Ändert nur, was sich die App merkt. Es wird nichts an die Leuchte gesendet."
         }
       },
       {
@@ -863,5 +883,15 @@
   "bugs": {
     "url": "https://github.com/RickD-CH/com.rickd.lucanderfbridge/issues"
   },
-  "homeyCommunityTopicId": 163138
+  "homeyCommunityTopicId": 163138,
+  "contributors": {
+    "developers": [
+      {
+        "name": "Home Assistant community (radio protocol research)"
+      },
+      {
+        "name": "Velua project (radio protocol research)"
+      }
+    ]
+  }
 }

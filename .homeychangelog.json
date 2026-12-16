@@ -1,4 +1,8 @@
 {
+  "1.0.2": {
+    "en": "Clearer Flow card titles, shorter texts and a new app image.",
+    "de": "Verständlichere Flow-Karten, kürzere Texte und neues App-Bild."
+  },
   "1.0.1": {
     "en": "Fixed: Re-sync now reliably ends on warm white at full brightness (it sometimes stopped at neutral white).",
     "de": "Behoben: Re-sync endet jetzt zuverlässig auf Warmweiss bei voller Helligkeit (zuvor manchmal bei Neutralweiss)."
